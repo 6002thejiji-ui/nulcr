@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>꿈속에서 놓친 너, 옅은 잠결에 흐르길 (Montage_) Log</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Configure Inter as primary sans-serif font while keeping Korean system font fallbacks
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Hide horizontal scrollbar while preserving swipe scrolling on compact mobile rows */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .list-animate {
+      animation: fadeSlide 0.16s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F5F7] text-[#111827] font-sans antialiased">
+
+  <!-- Mobile-first centered shell -->
+  <div class="max-w-[480px] w-full mx-auto min-h-screen bg-[#F4F5F7] flex flex-col relative pb-24">
+
+    <!-- Header section: two-line main title, single-row filter+sort bar, and summary row -->
+    <header class="px-4 pt-5 pb-2">
+      <!-- Two-line bold main title with spacing before the filter+sort bar -->
+      <h1 class="text-[22px] sm:text-[23px] font-extrabold tracking-tight text-[#111827] leading-[1.35] mb-6 break-keep">
+        꿈속에서 놓친 너,<br />
+        옅은 잠결에 흐르길 (Montage_) Log
+      </h1>
+
+      <!-- Single-row bar: year filter pills, status filter pills, and sort toggle -->
+      <div class="flex items-center justify-between gap-0.5 overflow-x-auto no-scrollbar pb-3">
+        <!-- Year filter buttons -->
+        <div id="yearFilterGroup" class="flex items-center gap-0.5 shrink-0">
+          <button type="button" data-year="ALL"
+            class="year-btn px-1.5 py-1 rounded-md text-[11px] font-bold bg-[#111827] text-white border border-[#111827] transition whitespace-nowrap">
+            전체
+          </button>
+          <button type="button" data-year="24"
+            class="year-btn px-1.5 py-1 rounded-md text-[11px] font-medium bg-white text-[#374151] border border-[#E5E7EB] hover:text-[#111827] transition tabular-nums whitespace-nowrap">
+            24
+          </button>
+          <button type="button" data-year="25"
+            class="year-btn px-1.5 py-1 rounded-md text-[11px] font-medium bg-white text-[#374151] border border-[#E5E7EB] hover:text-[#111827] transition tabular-nums whitespace-nowrap">
+            25
+          </button>
+          <button type="button" data-year="26"
+            class="year-btn px-1.5 py-1 rounded-md text-[11px] font-medium bg-white text-[#374151] border border-[#E5E7EB] hover:text-[#111827] transition tabular-nums whitespace-nowrap">
+            26
+          </button>
+        </div>
+
+        <!-- Status filter buttons + sort button -->
+        <div class="flex items-center gap-0.5 shrink-0">
+          <div id="statusFilterGroup" class="flex items-center gap-0.5 shrink-0">
+            <button type="button" data-status="ALL"
+              class="status-btn px-1.5 py-1 rounded-md text-[11px] font-bold bg-[#111827] text-white border border-[#111827] transition whitespace-nowrap">
+              전체
+            </button>
+            <button type="button" data-status="YES"
+              class="status-btn px-1.5 py-1 rounded-md text-[11px] font-medium bg-white text-[#374151] border border-[#E5E7EB] hover:text-[#111827] transition whitespace-nowrap">
+              O
+            </button>
+            <button type="button" data-status="NO_HALF"
+              class="status-btn px-1.5 py-1 rounded text-[11px] font-medium bg-white text-[#374151] border border-[#E5E7EB] hover:text-[#111827] transition whitespace-nowrap">
+              <span class="text-[12.5px] leading-none align-middle">△</span><span class="leading-none align-middle">·X</span>
+            </button>
+          </div>
+
+          <button id="sortBtn" type="button"
+            class="shrink-0 px-1.5 py-1 rounded-md bg-white hover:bg-gray-50 border border-[#E5E7EB] text-[11px] font-semibold text-[#111827] transition flex items-center gap-0.5 whitespace-nowrap">
+            <span id="sortLabel">오래된순</span>
+            <svg class="w-3 h-3 text-[#374151]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary row right below the filter+sort bar -->
+      <div class="pt-0.5 flex items-center justify-between gap-2">
+        <p class="text-[12px] font-medium text-[#6B7280] truncate">
+          꿈결 인트로 멘트&amp;아웃트로 애드립 기록
+        </p>
+        <p id="topSummaryText" class="mr-1.5 text-[12px] font-medium text-[#6B7280] tabular-nums shrink-0">
+          <strong class="font-extrabold text-[#111827]">47</strong>건
+        </p>
+      </div>
+    </header>
+
+    <!-- Main list container, search bar, and footer -->
+    <main class="flex-1 px-4 pt-2">
+      <!-- Single card container with bottom dividers -->
+      <div id="cardList" class="bg-white border border-[#E4E4E7] rounded-2xl overflow-hidden list-animate"></div>
+
+      <!-- Empty state when search/filters match zero records -->
+      <div id="emptyState" class="hidden flex-col items-center justify-center py-14 px-4 bg-white border border-[#E4E4E7] rounded-2xl text-center">
+        <p class="text-[13.5px] font-bold text-[#18181B]">조건에 맞는 기록이 없습니다</p>
+        <p class="text-[12px] text-[#71717A] mt-1">검색어를 지우거나 다른 필터를 선택해 보세요</p>
+      </div>
+
+      <!-- Bottom search input -->
+      <div class="mt-6">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="searchInput" type="text" placeholder="공연명, 멘트, 특이사항 검색" aria-label="공연명, 멘트, 특이사항 검색"
+            class="w-full pl-9 pr-8 py-2.5 text-[13px] bg-white border border-[#E5E7EB] focus:border-[#111827] rounded-xl focus:outline-none transition placeholder:text-[#9CA3AF] text-[#111827]" />
+          <button id="clearSearchBtn" type="button" aria-label="검색어 지우기"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#111827] p-0.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Centered muted footer credit -->
+      <footer class="pt-6 pb-4 text-center">
+        <span class="text-[10px] font-normal text-[#A1A1AA]">@nul_cr</span>
+      </footer>
+    </main>
+
+    <!-- Fixed bottom action bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 bg-[#F4F5F7]/95 backdrop-blur-md border-t border-[#E5E7EB]">
+      <div class="max-w-[480px] mx-auto px-4 py-2.5 flex items-center gap-2">
+        <button id="copyAllBtn" type="button"
+          class="flex-1 py-3 px-3 rounded-xl bg-white hover:bg-gray-50 active:scale-[0.99] border border-[#E5E7EB] text-[13px] font-bold text-[#111827] transition">
+          필터 결과 복사
+        </button>
+        <button id="openAddModalBtn" type="button"
+          class="flex-1 py-3 px-3 rounded-xl bg-[#EC4899] hover:bg-[#DB2777] active:scale-[0.99] text-[13px] font-bold text-white transition">
+          + 새 기록 추가
+        </button>
+      </div>
+    </div>
+
+    <!-- Copy toast notification -->
+    <div id="toast" role="status" aria-live="polite"
+      class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#18181B] text-white text-[12px] font-bold shadow-lg opacity-0 translate-y-1 pointer-events-none transition-all duration-200 whitespace-nowrap">
+      복사되었습니다
+    </div>
+
+    <!-- Add Record Modal -->
+    <div id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle"
+      class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] items-center justify-center p-4">
+      <div class="w-full max-w-[420px] bg-white border border-[#E4E4E7] rounded-2xl p-5 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="addModalTitle" class="text-[16px] font-extrabold text-[#18181B]">새 기록 추가</h2>
+          <button id="closeAddModalBtn" type="button" aria-label="모달 닫기"
+            class="w-8 h-8 rounded-full hover:bg-zinc-100 flex items-center justify-center text-[#52525B] transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="addForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="inputDate" class="block text-[11.5px] font-bold text-[#52525B] mb-1">날짜 (YYMMDD)</label>
+              <input id="inputDate" type="text" maxlength="6" placeholder="예: 261215" required
+                class="w-full px-3 py-2 text-[13px] bg-[#FAFAFA] border border-[#E4E4E7] focus:border-[#18181B] rounded-xl focus:outline-none tabular-nums" />
+            </div>
+            <div>
+              <label for="inputStatus" class="block text-[11.5px] font-bold text-[#52525B] mb-1">애드립 여부</label>
+              <select id="inputStatus"
+                class="w-full px-3 py-2 text-[13px] bg-[#FAFAFA] border border-[#E4E4E7] focus:border-[#18181B] rounded-xl focus:outline-none">
+                <option value="YES">O</option>
+                <option value="HALF">△</option>
+                <option value="NO">X</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="inputEvent" class="block text-[11.5px] font-bold text-[#52525B] mb-1">공연명</label>
+            <input id="inputEvent" type="text" placeholder="예: 서울 단독 콘서트" required
+              class="w-full px-3 py-2 text-[13px] bg-[#FAFAFA] border border-[#E4E4E7] focus:border-[#18181B] rounded-xl focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="inputMemo" class="block text-[11.5px] font-bold text-[#52525B] mb-1">특이사항 메모 (선택)</label>
+            <input id="inputMemo" type="text" placeholder="예: 기타 메느라 바빴지만 해줌"
+              class="w-full px-3 py-2 text-[13px] bg-[#FAFAFA] border border-[#E4E4E7] focus:border-[#18181B] rounded-xl focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="inputMent" class="block text-[11.5px] font-bold text-[#52525B] mb-1">멘트</label>
+            <input id="inputMent" type="text" placeholder="예: 한 명도 빠짐없이 소리 질러" required
+              class="w-full px-3 py-2 text-[13px] bg-[#FAFAFA] border border-[#E4E4E7] focus:border-[#18181B] rounded-xl focus:outline-none" />
+          </div>
+
+          <p id="formErrorMsg" class="hidden text-[11.5px] font-semibold text-[#DB2777]">
+            날짜는 6자리 숫자(YYMMDD)로 입력해 주세요.
+          </p>
+
+          <div class="flex items-center gap-2 pt-2">
+            <button type="button" id="cancelAddBtn"
+              class="flex-1 py-2.5 rounded-xl bg-[#FAFAFA] hover:bg-zinc-100 border border-[#E4E4E7] text-[13px] font-bold text-[#52525B] transition">
+              취소
+            </button>
+            <button type="submit"
+              class="flex-1 py-2.5 rounded-xl bg-[#EC4899] hover:bg-[#DB2777] text-[13px] font-bold text-white transition">
+              저장하기
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kkumgyeol_records_final_v2';
+      const LEGACY_STORAGE_KEYS = [
+        'kkumgyeol_records_final_v1',
+        'kkumgyeol_records_v11',
+        'kkumgyeol_records_v10',
+        'kkumgyeol_records_v9',
+        'kkumgyeol_records_v8'
+      ];
+
+      // All 47 performance records; 240923 Tokyo and 240928 Osaka include structured 1부 / 2부 parts.
+      const INITIAL_RECORDS = [
+        { id: 1, date: '240316', event: 'Soundberry Theater', status: 'YES', note: '', ment: '사운드베리 소리 한 번 들어보자' },
+        { id: 2, date: '240504', event: "'O! NEW E!volution Ⅲ’", status: 'YES', note: '', ment: '마음껏 소리 질러 줘' },
+        { id: 3, date: '240505', event: "'O! NEW E!volution Ⅲ’", status: 'YES', note: '', ment: '진짜 개보고 싶었다' },
+        { id: 4, date: '240616', event: '어썸뮤직페스티벌 in 대구', status: 'YES', note: '', ment: '자 잘생기고 예쁜 사람만 소리 질러 봐요' },
+        { id: 5, date: '240630', event: '서울 파크 뮤직 페스티벌', status: 'YES', note: '', ment: '자 한 명도 빠짐없이 소리 질러' },
+        { id: 6, date: '240720', event: 'Soundberry Festa', status: 'YES', note: '', ment: '사운드베리 소리 한 번 들어 봅시다' },
+        { id: 7, date: '240810', event: 'Soundberry Festa(부산)', status: 'YES', note: '', ment: '부산 소리 함 들어 보자' },
+        { id: 8, date: '240824', event: 'ONEWE GOLDEN FESTA : ONEderland', status: 'YES', note: '', ment: '예쁜 위브만 소리 지르세요' },
+        { id: 9, date: '240825', event: 'ONEWE GOLDEN FESTA : ONEderland', status: 'YES', note: '', ment: '위브들 성량 얼마나 큰지 들어 봅시다' },
+        { id: 10, date: '240908', event: 'MUSE ON LIVE WEEK', status: 'YES', note: '', ment: '자 한 명도 소.. 빼지 말고 소리 한 번 질러 보세요' },
+        { id: 11, date: '240914', event: '메가필드뮤직페스티벌(부산)', status: 'YES', note: '', ment: '모두 비명 질러' },
+        {
+          id: 12,
+          date: '240923',
+          event: "'O! NEW E!volution Ⅲ’ IN JAPAN(도쿄)",
+          status: 'YES',
+          note: '',
+          ment: '(1부) 니혼 아이타캇타네 / (2부) 소리! 질러!',
+          parts: [
+            { label: '1부', status: 'YES', ment: '니혼 아이타캇타네' },
+            { label: '2부', status: 'YES', ment: '소리! 질러!' }
+          ]
+        },
+        {
+          id: 13,
+          date: '240928',
+          event: "'O! NEW E!volution Ⅲ’ IN JAPAN(오사카)",
+          status: 'YES',
+          note: '',
+          ment: '(1부) 뭇챠 스키야데 / (2부) 오사카 스키야데',
+          parts: [
+            { label: '1부', status: 'YES', ment: '뭇챠 스키야데' },
+            { label: '2부', status: 'YES', ment: '오사카 스키야데' }
+          ]
+        },
+        { id: 14, date: '241027', event: '그랜드 민트 페스티벌', status: 'YES', note: '', ment: '잘 노는 사람만 소리 질러' },
+        { id: 15, date: '241116', event: 'Live On(부산)', status: 'YES', note: '', ment: '미남 미녀만 소리 질러' },
+        { id: 16, date: '241130', event: "'O! NEW E!volution IV’", status: 'YES', note: '', ment: '집에 가기 싫은 사람만 소리 질러' },
+        { id: 17, date: '241201', event: "'O! NEW E!volution IV’", status: 'YES', note: '하트도 날림', ment: '무슨 말이 필요해요 그냥 소리 지르세요' },
+        { id: 18, date: '241214', event: 'Live On(대구)', status: 'YES', note: '', ment: '행복한 사람만 소리 질러' },
+        { id: 19, date: '241225', event: 'Someday Christmas in Busan', status: 'YES', note: '', ment: '지금부터 5초간 함성 발사' },
+        { id: 20, date: '241230', event: 'COUNTDOWN FANTASY', status: 'YES', note: '', ment: '행복하고 싶은 사람만 소리 질러' },
+        { id: 21, date: '250223', event: '어썸스테이지(대구)', status: 'YES', note: '', ment: '귀 찢어지게 소리 한 번 질러 주세요' },
+        { id: 22, date: '250308', event: 'WEE SHOW #1', status: 'YES', note: '', ment: '분위기 이래 가지고 안 돼요 소리 질러' },
+        { id: 23, date: '250321', event: "'O! NEW E!volution Ⅳ' IN VIETNAM", status: 'YES', note: '', ment: 'Make some noise!' },
+        { id: 24, date: '250719', event: 'SOUNDBERRY FESTA(고양)', status: 'YES', note: '', ment: '한 명도 빠지지 말고 소리 질러' },
+        { id: 25, date: '250809', event: 'Flight : 원위(부산)', status: 'YES', note: '', ment: '더운 사람 소리 질러' },
+        { id: 26, date: '250815', event: '7 ROCK PRIME', status: 'YES', note: '', ment: '한 명도 빠짐없이 소리 질러' },
+        { id: 27, date: '250830', event: 'Flight : 원위(서울)', status: 'YES', note: '', ment: '스텝들 포함 모두 소리 질러' },
+        { id: 28, date: '250831', event: 'Flight : 원위(서울)', status: 'HALF', note: '너무 바빠서 반틈만 함', ment: '소리 질러어~' },
+        { id: 29, date: '250913', event: 'SOUND PLANET FESTIVAL', status: 'NO', note: '마이크 스탠드 옮겨야 해서 못함', ment: '여기까지 소리 질러 줄 사람' },
+        { id: 30, date: '250926', event: '부산국제록페스티벌', status: 'NO', note: '기타 메느라 바빠서 못함', ment: '부산 소리 함 질러 봐라' },
+        { id: 31, date: '251119', event: '경산공감락페스티벌', status: 'YES', note: '기타 메느라 바빴지만 해줌', ment: '한 명도 빠짐없이 소리 질러' },
+        { id: 32, date: '251130', event: 'PEAKBOX 2025 vol.2 : 청춘', status: 'YES', note: '', ment: '소리 말고 비명 질러' },
+        { id: 33, date: '251228', event: '이노마스 뮤직 시리즈 2', status: 'YES', note: '', ment: '대구 소리 함 질러 봐라' },
+        { id: 34, date: '260131', event: 'FIRST MUSIC STATION', status: 'NO', note: '마이크 스탠드 제자리+기타 메느라 바빠서 못함', ment: '잘생기고 이쁜 너 소리 질러' },
+        { id: 35, date: '260207', event: "'O! NEW E!volution Ⅴ’", status: 'YES', note: '', ment: 'kbs 천장 뚫어 보자 소리 질러' },
+        { id: 36, date: '260208', event: "'O! NEW E!volution Ⅴ’", status: 'NO', note: '애드립 대신 용훈턴하면서 본무대 들어감', ment: '콘서트 안 끝났으면 하는 사람 소리 질러' },
+        { id: 37, date: '260426', event: "'O! NEW E!volution V' IN TAIPEI", status: 'YES', note: '총도 쏨', ment: '씽짜오싼' },
+        { id: 38, date: '260503', event: "STUDIO WE : LIVE #7 'everyONE’s WEsh'", status: 'YES', note: '', ment: '롤링홀 터져라 소리 질러' },
+        { id: 39, date: '260522', event: '이화여대 대동제', status: 'YES', note: '', ment: '나 빼고 다 소리 질러' },
+        { id: 40, date: '260524', event: 'PEAK FESTIVAL', status: 'YES', note: '만족하며 뒷걸음질', ment: '더워 죽겠는 만큼 소리 질러 (를 거의 맹수처럼 함)' },
+        { id: 41, date: '260606', event: 'BELLEFORET WEEK: MY VOLUME', status: 'YES', note: '', ment: '저기 자동차처럼 엔진처럼 소리 질러' },
+        { id: 42, date: '260725', event: 'STAGE NAME(스테이지 네임)', status: 'YES', note: '현구존에서 기욱존으로 달려가서 함', ment: '한 명도 빼지 말고 소리 질러' },
+        { id: 43, date: '260801', event: '블루거제 페스티벌', status: 'YES', note: '', ment: '한 명도 빠짐없이 소리 질러' },
+        { id: 44, date: '260919', event: "'O! NEW E!volution ⅤI’", status: 'YES', note: '', ment: '소 리 질 ! (러)' },
+        { id: 45, date: '260920', event: "'O! NEW E!volution ⅤI’", status: 'YES', note: '', ment: '물 맞고 싶은 사람 소리 질러' },
+        { id: 46, date: '261018', event: '그랜드 민트 페스티벌', status: 'YES', note: '', ment: '오랜만에 그민페 소리 한 번 들어 보자' },
+        { id: 47, date: '261122', event: "'O! NEW E!volution ⅤI’ IN TAIPEI", status: 'YES', note: '', ment: '소리 질러' }
+      ];
+
+      let records = loadRecords();
+      let selectedYear = 'ALL';
+      let selectedStatus = 'ALL';
+      let searchQuery = '';
+      let isNewestFirst = false;
+      let toastTimer = null;
+
+      function normalizeStatus(status) {
+        if (status === 'yes' || status === 'YES' || status === 'O') return 'YES';
+        if (status === 'half' || status === 'HALF' || status === '△') return 'HALF';
+        return 'NO';
+      }
+
+      // Normalize legacy/default note text on built-in records when migrating saved states
+      function normalizeBuiltInNote(date, rawNote) {
+        if (date === '250913' && (!rawNote || rawNote === '마이크 스탠드 옮겨야 해서')) {
+          return '마이크 스탠드 옮겨야 해서 못함';
+        }
+        if (date === '250926' && (!rawNote || rawNote === '기타')) {
+          return '기타 메느라 바빠서 못함';
+        }
+        if (date === '260131' && !rawNote) {
+          return '마이크 스탠드 제자리+기타 메느라 바빠서 못함';
+        }
+        if (date === '260208' && !rawNote) {
+          return '애드립 대신 용훈턴하면서 본무대 들어감';
+        }
+        return rawNote;
+      }
+
+      // Normalize built-in ment text when migrating saved states
+      function normalizeBuiltInMent(date, rawMent) {
+        if (date === '250321' && (!rawMent || rawMent === '멕썸 노이즈' || rawMent === '멕썸노이즈 Make some noise!')) {
+          return 'Make some noise!';
+        }
+        return rawMent;
+      }
+
+      // Restore structured 1부 / 2부 parts for Tokyo and Osaka shows
+      function getDefaultPartsForRecord(date) {
+        if (date === '240923') {
+          return [
+            { label: '1부', status: 'YES', ment: '니혼 아이타캇타네' },
+            { label: '2부', status: 'YES', ment: '소리! 질러!' }
+          ];
+        }
+        if (date === '240928') {
+          return [
+            { label: '1부', status: 'YES', ment: '뭇챠 스키야데' },
+            { label: '2부', status: 'YES', ment: '오사카 스키야데' }
+          ];
+        }
+        return null;
+      }
+
+      function loadRecords() {
+        try {
+          const storageSource =
+            localStorage.getItem(STORAGE_KEY) ||
+            LEGACY_STORAGE_KEYS.map(key => localStorage.getItem(key)).find(Boolean);
+
+          if (storageSource) {
+            const parsed = JSON.parse(storageSource);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              const migrated = parsed.map((item, idx) => {
+                const date = String(item.date || '');
+                const rawMent = String(item.ment || '');
+                const normalizedMent = item.custom
+                  ? rawMent
+                  : normalizeBuiltInMent(date, rawMent);
+                const rawNote = String(item.note ?? item.memo ?? '');
+                const normalizedNote = item.custom
+                  ? rawNote
+                  : normalizeBuiltInNote(date, rawNote);
+                const parts = Array.isArray(item.parts) && item.parts.length > 0
+                  ? item.parts.map(p => ({
+                      label: String(p.label || ''),
+                      status: normalizeStatus(p.status),
+                      ment: String(p.ment || '')
+                    }))
+                  : getDefaultPartsForRecord(date);
+
+                return {
+                  id: item.id || idx + 1,
+                  date,
+                  event: String(item.event || ''),
+                  status: normalizeStatus(item.status),
+                  note: normalizedNote,
+                  ment: normalizedMent,
+                  parts,
+                  custom: Boolean(item.custom)
+                };
+              });
+
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+              } catch (saveErr) {
+                console.error('Failed to save migrated records to localStorage:', saveErr);
+              }
+              return migrated;
+            }
+          }
+        } catch (err) {
+          console.error('Failed to load records from localStorage:', err);
+        }
+
+        return INITIAL_RECORDS.map(item => ({
+          ...item,
+          parts: item.parts ? item.parts.map(p => ({ ...p })) : null
+        }));
+      }
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (err) {
+          console.error('Failed to save records to localStorage:', err);
+        }
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getStatusText(status) {
+        if (status === 'YES') return 'O';
+        if (status === 'HALF') return '△';
+        return 'X';
+      }
+
+      function getStatusBadge(status) {
+        if (status === 'YES') {
+          return '<span class="inline-flex items-center justify-center px-2.5 h-[20px] rounded text-[11px] font-bold bg-[#EC4899] text-white shrink-0 leading-none">O</span>';
+        }
+        if (status === 'HALF') {
+          return '<span class="inline-flex items-center justify-center px-2.5 h-[20px] rounded text-[11px] font-bold bg-[#FCE7F3] text-[#BE185D] shrink-0 leading-none"><span class="text-[13px] leading-none">△</span></span>';
+        }
+        return '<span class="inline-flex items-center justify-center px-2.5 h-[20px] rounded text-[11px] font-semibold bg-[#FAFAFA] text-[#71717A] border border-[#D4D4D8] shrink-0 leading-none">X</span>';
+      }
+
+      function formatRecordLine(item) {
+        if (Array.isArray(item.parts) && item.parts.length > 0) {
+          const joinedParts = item.parts
+            .map(p => `${p.label} ${getStatusText(p.status)} / ${p.ment}`)
+            .join(' | ');
+          return `${item.date} ${item.event} ${joinedParts}`;
+        }
+        const statusPart = item.note
+          ? `${getStatusText(item.status)}(${item.note})`
+          : getStatusText(item.status);
+        return `${item.date} ${item.event} ${statusPart} / ${item.ment}`;
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-1');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-1');
+        }, 1600);
+      }
+
+      function copyToClipboard(text, message) {
+        const msg = message || '복사되었습니다';
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          const copied = document.execCommand('copy');
+          if (copied) {
+            showToast(msg);
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+              .then(() => showToast(msg))
+              .catch(() => showToast('복사에 실패했습니다'));
+          } else {
+            showToast('복사에 실패했습니다');
+          }
+        } catch (err) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+              .then(() => showToast(msg))
+              .catch(() => showToast('복사에 실패했습니다'));
+          } else {
+            showToast('복사에 실패했습니다');
+          }
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      function getFilteredRecords() {
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = records.filter(item => {
+          if (selectedYear !== 'ALL' && !item.date.startsWith(selectedYear)) return false;
+          if (selectedStatus === 'YES' && item.status !== 'YES') return false;
+          if (selectedStatus === 'NO_HALF' && item.status === 'YES') return false;
+
+          if (!q) return true;
+          const partsText = Array.isArray(item.parts)
+            ? item.parts.map(p => `${p.label} ${p.ment}`).join(' ')
+            : '';
+          return (
+            item.date.toLowerCase().includes(q) ||
+            item.event.toLowerCase().includes(q) ||
+            item.note.toLowerCase().includes(q) ||
+            item.ment.toLowerCase().includes(q) ||
+            partsText.toLowerCase().includes(q) ||
+            getStatusText(item.status).toLowerCase().includes(q)
+          );
+        });
+
+        return filtered.sort((a, b) => {
+          const cmp = a.date.localeCompare(b.date) || (a.id - b.id);
+          return isNewestFirst ? -cmp : cmp;
+        });
+      }
+
+      function updateHeaderSummary(filteredCount) {
+        const shownCount = typeof filteredCount === 'number' ? filteredCount : getFilteredRecords().length;
+        document.getElementById('topSummaryText').innerHTML =
+          `<strong class="font-extrabold text-[#111827]">${shownCount}</strong>건`;
+      }
+
+      function updateFilterStyles() {
+        document.querySelectorAll('.year-btn').forEach(btn => {
+          const isActive = btn.dataset.year === selectedYear;
+          btn.className = isActive
+            ? 'year-btn px-1.5 py-1 rounded-md text-[11px] font-bold bg-[#111827] text-white border border-[#111827] transition whitespace-nowrap'
+            : 'year-btn px-1.5 py-1 rounded-md text-[11px] font-medium bg-white text-[#374151] border border-[#E5E7EB] hover:text-[#111827] transition tabular-nums whitespace-nowrap';
+        });
+
+        document.querySelectorAll('.status-btn').forEach(btn => {
+          const isActive = btn.dataset.status === selectedStatus;
+          const radiusClass = btn.dataset.status === 'NO_HALF' ? 'rounded' : 'rounded-md';
+          btn.className = isActive
+            ? `status-btn px-1.5 py-1 ${radiusClass} text-[11px] font-bold bg-[#111827] text-white border border-[#111827] transition whitespace-nowrap`
+            : `status-btn px-1.5 py-1 ${radiusClass} text-[11px] font-medium bg-white text-[#374151] border border-[#E5E7EB] hover:text-[#111827] transition whitespace-nowrap`;
+        });
+      }
+
+      // Render intro ment content (supports both single-line ment and split 1부/2부 parts)
+      function renderMentContent(item) {
+        if (Array.isArray(item.parts) && item.parts.length > 0) {
+          return `
+            <div class="mt-2 space-y-1.5 w-full">
+              ${item.parts.map(part => `
+                <div class="flex items-center justify-between gap-2 text-[15px] font-medium text-[#18181B] leading-snug w-full">
+                  <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                    <span class="px-1.5 py-0.5 rounded-md bg-[#F4F4F5] text-[#52525B] text-[10.5px] font-bold shrink-0 leading-none">${esc(part.label)}</span>
+                    <span class="break-keep">${esc(part.ment)}</span>
+                  </div>
+                  <div class="shrink-0">
+                    ${getStatusBadge(part.status)}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <p class="mt-2 text-[15px] font-medium text-[#18181B] leading-snug break-keep">
+            ${esc(item.ment)}
+          </p>
+        `;
+      }
+
+      // Render filtered performance cards with date/event header, intro ment, bottom detail note, and vertically centered badge
+      function renderCards() {
+        const listEl = document.getElementById('cardList');
+        const emptyEl = document.getElementById('emptyState');
+        const filtered = getFilteredRecords();
+        updateHeaderSummary(filtered.length);
+
+        if (filtered.length === 0) {
+          listEl.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          emptyEl.classList.add('flex');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        emptyEl.classList.remove('flex');
+        listEl.classList.remove('hidden');
+
+        listEl.innerHTML = filtered.map(item => {
+          const noteHtml = item.note
+            ? `<p class="mt-1 text-[11px] font-medium text-[#71717A] leading-snug break-keep">${esc(item.note)}</p>`
+            : '';
+
+          const deleteBtn = item.custom
+            ? `<button type="button" data-delete-id="${item.id}" aria-label="기록 삭제" class="delete-record-btn ml-1.5 w-5 h-5 rounded-full bg-[#F4F4F5] hover:bg-zinc-200 text-[#71717A] hover:text-[#111827] text-[11px] font-bold inline-flex items-center justify-center transition shrink-0">×</button>`
+            : '';
+
+          const hasParts = Array.isArray(item.parts) && item.parts.length > 0;
+          const rightBadge = hasParts ? '' : getStatusBadge(item.status);
+          const rowPaddingClass = hasParts ? 'px-4 py-3.5' : 'pl-4 pr-4 py-3.5';
+
+          return `
+            <article data-id="${item.id}" class="record-row ${rowPaddingClass} border-b border-[#F4F4F5] last:border-b-0 hover:bg-[#FAFAFA] active:bg-[#F4F4F5]/70 cursor-pointer transition select-none flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-bold text-[#6B7280] tabular-nums shrink-0">${esc(item.date)}</span>
+                  <h2 class="text-[11px] font-bold text-[#111827] leading-snug break-keep">${esc(item.event)}</h2>
+                </div>
+                ${renderMentContent(item)}
+                ${noteHtml}
+              </div>
+              ${rightBadge || deleteBtn ? `
+                <div class="flex items-center shrink-0">
+                  ${rightBadge}
+                  ${deleteBtn}
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+
+        listEl.classList.remove('list-animate');
+        void listEl.offsetWidth;
+        listEl.classList.add('list-animate');
+      }
+
+      // Bind filter, sort, search, copy, and modal events
+      function bindEvents() {
+        document.querySelectorAll('.year-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedYear = btn.dataset.year;
+            updateFilterStyles();
+            renderCards();
+          });
+        });
+
+        document.querySelectorAll('.status-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedStatus = btn.dataset.status;
+            updateFilterStyles();
+            renderCards();
+          });
+        });
+
+        document.getElementById('sortBtn').addEventListener('click', () => {
+          isNewestFirst = !isNewestFirst;
+          document.getElementById('sortLabel').textContent = isNewestFirst ? '최신순' : '오래된순';
+          renderCards();
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+        searchInput.addEventListener('input', () => {
+          searchQuery = searchInput.value;
+          clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+          renderCards();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          searchQuery = '';
+          clearSearchBtn.classList.add('hidden');
+          renderCards();
+          searchInput.focus();
+        });
+
+        document.getElementById('cardList').addEventListener('click', event => {
+          const deleteBtn = event.target.closest('.delete-record-btn');
+          if (deleteBtn) {
+            event.stopPropagation();
+            const targetId = Number(deleteBtn.dataset.deleteId);
+            records = records.filter(r => r.id !== targetId);
+            saveRecords();
+            renderCards();
+            showToast('기록을 삭제했습니다');
+            return;
+          }
+
+          const row = event.target.closest('.record-row');
+          if (!row) return;
+          const id = Number(row.dataset.id);
+          const item = records.find(r => r.id === id);
+          if (!item) return;
+
+          copyToClipboard(formatRecordLine(item), `${item.date} 기록이 복사되었습니다`);
+        });
+
+        document.getElementById('copyAllBtn').addEventListener('click', () => {
+          const filtered = getFilteredRecords();
+          if (filtered.length === 0) {
+            showToast('복사할 기록이 없습니다');
+            return;
+          }
+          const text = filtered.map(formatRecordLine).join('\n');
+          copyToClipboard(text, `${filtered.length}건이 복사되었습니다`);
+        });
+
+        const modal = document.getElementById('addModal');
+        const addForm = document.getElementById('addForm');
+        const formErrorMsg = document.getElementById('formErrorMsg');
+
+        function openModal() {
+          formErrorMsg.classList.add('hidden');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.getElementById('inputDate').focus();
+        }
+
+        function closeModal() {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          addForm.reset();
+          formErrorMsg.classList.add('hidden');
+        }
+
+        document.getElementById('openAddModalBtn').addEventListener('click', openModal);
+        document.getElementById('closeAddModalBtn').addEventListener('click', closeModal);
+        document.getElementById('cancelAddBtn').addEventListener('click', closeModal);
+
+        modal.addEventListener('click', e => {
+          if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+          }
+        });
+
+        addForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const dateVal = document.getElementById('inputDate').value.trim();
+          const statusVal = document.getElementById('inputStatus').value;
+          const eventVal = document.getElementById('inputEvent').value.trim();
+          const noteVal = document.getElementById('inputMemo').value.trim();
+          const mentVal = document.getElementById('inputMent').value.trim();
+
+          if (!/^\d{6}$/.test(dateVal)) {
+            formErrorMsg.classList.remove('hidden');
+            document.getElementById('inputDate').focus();
+            return;
+          }
+
+          formErrorMsg.classList.add('hidden');
+          const nextId = records.reduce((max, r) => Math.max(max, Number(r.id) || 0), 0) + 1;
+
+          records.push({
+            id: nextId,
+            date: dateVal,
+            event: eventVal,
+            status: normalizeStatus(statusVal),
+            note: noteVal,
+            ment: mentVal,
+            parts: null,
+            custom: true
+          });
+
+          saveRecords();
+          renderCards();
+          closeModal();
+          showToast('새 기록이 추가되었습니다');
+        });
+      }
+
+      bindEvents();
+      updateFilterStyles();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
